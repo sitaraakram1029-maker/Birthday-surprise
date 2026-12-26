@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Surprise! 🎂</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Background Confetti -->
+  <canvas id="confetti"></canvas>
+
+  <!-- Music Toggle Button -->
+  <button id="musicBtn" class="music-toggle" onclick="toggleMusic()" aria-label="Toggle Music">
+    🎵 Music: Off
+  </button>
+
+  <div class="container">
+
+    <!-- Screen 1: Welcome -->
+    <div id="screen1" class="card active">
+      <div class="emoji-bounce">🎉</div>
+      <h1 class="fancy-title">Hey, Special Day!</h1>
+      <p class="subtitle">Aaj ka din bohat khaas hai... Tumhare liye aik chota sa surprise hai.</p>
+      <button class="btn" onclick="nextScreen(2)">Click Here ✨</button>
+    </div>
+
+    <!-- Screen 2: Wishes + Interactive Cake & Candles -->
+    <div id="screen2" class="card">
+      <h1 class="fancy-title">Happy Birthday!</h1>
+
+      <div class="cake-stage">
+        <div class="candles" id="candlesRow" title="Tap candles to blow">
+          <div class="candle">
+            <div class="flame"></div>
+            <div class="smoke"></div>
+          </div>
+          <div class="candle tall">
+            <div class="flame"></div>
+            <div class="smoke"></div>
+          </div>
+          <div class="candle">
+            <div class="flame"></div>
+            <div class="smoke"></div>
+          </div>
+        </div>
+
+        <div class="cake">
+          <div class="icing"></div>
+          <div class="sprinkles"></div>
+        </div>
+        <div class="plate"></div>
+      </div>
+
+      <p id="cakeStatus" class="cake-hint">Candles par tap karein ya neeche button dabayein!</p>
+
+      <div class="btn-row">
+        <button class="btn secondary-btn" id="blowBtn" onclick="blowCandles()">Blow Candles 🌬️</button>
+        <button class="btn hidden" id="giftNavBtn" onclick="nextScreen(3)">Open Your Gift 🎁</button>
+      </div>
+
+      <p class="wish-text">
+        Allah tumhein hamesha khush rakhe, sehat aur kamyabi de.
+        Tumhari zindagi mein hamesha khushiyan aur muskurahat bhari rahe.
+        Ameen! ❤️
+      </p>
+    </div>
+
+    <!-- Screen 3: Gift Box & Surprise -->
+    <div id="screen3" class="card">
+      <h2 class="fancy-title" id="gift-heading">Tap the Gift to Open!</h2>
+
+      <div class="gift-box" id="giftBox" onclick="openGift()">
+        🎁
+      </div>
+
+      <div id="surpriseMessage" class="hidden">
+        <p class="wish-text">
+          🥳 <strong>SURPRISE!</strong> 🥳<br><br>
+          Tum duniya ke sab se best insaan ho! Yeh sirf aik chota sa digital gift hai,
+          asal party to abhi baqi hai! 🍕🎈
+        </p>
+        <button class="btn small-btn" onclick="restart()">Watch Again 🔄</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
